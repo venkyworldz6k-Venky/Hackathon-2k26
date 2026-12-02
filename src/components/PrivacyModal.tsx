@@ -1,6 +1,6 @@
 import React from 'react';
-import { X, ShieldCheck, Lock, Eye, FileText } from 'lucide-react';
-import { HACKATHON_CONFIG } from '../config/hackathon';
+import { X, Lock } from 'lucide-react';
+import { useHackathonConfig } from '../context/HackathonContext';
 
 interface PrivacyModalProps {
   isOpen: boolean;
@@ -8,77 +8,64 @@ interface PrivacyModalProps {
 }
 
 export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) => {
+  const { config } = useHackathonConfig();
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl max-h-[85vh] rounded-3xl bg-[#052928] border-2 border-[#C6FF3D]/40 shadow-2xl flex flex-col text-[#F3F0E8] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040E21]/85 backdrop-blur-md">
+      <div className="relative w-full max-w-2xl max-h-[85vh] rounded-2xl bg-[#091E42] border border-[#00BFFF]/40 shadow-2xl flex flex-col text-white overflow-hidden">
         {/* Header */}
-        <div className="p-6 bg-[#073B3A] border-b border-[#F3F0E8]/10 flex items-center justify-between flex-shrink-0">
+        <div className="p-6 bg-[#06152F] border-b border-[#B9DDF5]/15 flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#C6FF3D]/10 border border-[#C6FF3D]/30 flex items-center justify-center text-[#C6FF3D]">
-              <Lock className="w-5 h-5 text-[#C6FF3D]" />
+            <div className="w-10 h-10 rounded-xl bg-[#00BFFF]/15 border border-[#00BFFF]/35 flex items-center justify-center text-[#00BFFF]">
+              <Lock className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-xs font-mono uppercase text-[#C6FF3D] font-bold">Proton Solutions</p>
-              <h3 className="text-lg font-bold text-[#F3F0E8] font-display">
-                Privacy Policy & Data Protection
+              <p className="text-xs font-mono uppercase text-[#00BFFF] font-bold">{config.companyName}</p>
+              <h3 className="text-lg font-bold text-white font-display">
+                Privacy Policy &amp; Data Protection
               </h3>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-[#F3F0E8]/60 hover:text-white hover:bg-[#0b4d4c] transition-colors"
+            className="p-2 rounded-xl text-[#B9DDF5] hover:text-white hover:bg-[#0D2754] transition-colors cursor-pointer"
+            aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Content */}
-        <div className="p-6 sm:p-8 overflow-y-auto space-y-5 text-xs sm:text-sm text-[#F3F0E8]/85 leading-relaxed">
-          <div className="p-4 rounded-xl bg-[#073B3A] border border-[#C6FF3D]/30 text-xs text-[#F3F0E8]">
-            <strong className="text-[#C6FF3D] font-mono block mb-1">
-              ZERO PAYMENT DATA COLLECTION ON THIS DOMAIN
-            </strong>
-            <span>
-              This website does NOT process, store, or solicit credit card numbers, debit cards, UPI PINs, or banking credentials. All registration transactions are handled exclusively through Unstop's secure PCI-DSS compliant infrastructure.
-            </span>
-          </div>
-
+        <div className="p-6 sm:p-8 overflow-y-auto space-y-5 text-xs sm:text-sm text-[#B9DDF5]/90 leading-relaxed">
           <div>
             <h4 className="font-bold text-white mb-1.5 font-display text-sm">1. Information We Collect</h4>
             <p>
-              Participant contact details (full name, email, phone number, college/organization, and team information) are collected strictly through the official Proton Solutions Google Form post-registration on Unstop.
+              Participant details submitted during Initial Registration (Unstop) and Actual Registration (official email invitation) are used exclusively to verify eligibility, deliver the starter AI Agent source code, evaluate submissions, and issue certificates and prizes.
             </p>
           </div>
 
           <div>
             <h4 className="font-bold text-white mb-1.5 font-display text-sm">2. Use of Information</h4>
             <p>
-              Collected information is used solely for participant identity verification, event logistics, challenge communications, problem statement distribution, and winner prize disbursals. We do not sell or monetize participant data.
+              {config.companyName} uses participant information solely for event communications, technical challenge administration, evaluation, and winner announcements. We do not sell or monetize participant data.
             </p>
           </div>
 
           <div>
-            <h4 className="font-bold text-white mb-1.5 font-display text-sm">3. NGO Partner Collaboration</h4>
+            <h4 className="font-bold text-white mb-1.5 font-display text-sm">3. Contact</h4>
             <p>
-              Aggregated, anonymized statistics (e.g., total student participation count, state representation) may be shared with {HACKATHON_CONFIG.ngoPartner.name} for official impact reporting. Individual personal information is never shared without explicit consent.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-bold text-white mb-1.5 font-display text-sm">4. Data Retention & Contact</h4>
-            <p>
-              Participant records are archived securely following the conclusion of the event on December 9, 2026. For data queries, contact: <code className="text-[#C6FF3D]">{HACKATHON_CONFIG.contact.email}</code>.
+              For privacy or data inquiries, contact us at{' '}
+              <code className="text-[#C6FF3D]">{config.links.email || 'our official email'}</code>.
             </p>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="p-5 bg-[#073B3A] border-t border-[#F3F0E8]/10 flex justify-end flex-shrink-0">
+        <div className="p-5 bg-[#06152F] border-t border-[#B9DDF5]/15 flex justify-end flex-shrink-0">
           <button
             onClick={onClose}
-            className="px-6 py-2.5 rounded-xl bg-[#C6FF3D] text-[#073B3A] font-bold text-xs sm:text-sm hover:bg-[#b5f524] transition-colors shadow-md"
+            className="px-6 py-2.5 rounded-xl bg-[#C6FF3D] text-[#06152F] font-bold text-xs sm:text-sm hover:bg-[#b5f524] transition-colors cursor-pointer"
           >
             Close Policy
           </button>

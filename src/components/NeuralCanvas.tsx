@@ -21,6 +21,7 @@ export const NeuralCanvas: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let animationFrameId: number;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -61,14 +62,15 @@ export const NeuralCanvas: React.FC = () => {
     function initNodes() {
       nodes = [];
       for (let i = 0; i < nodeCount; i++) {
-        const isLime = Math.random() > 0.8;
+        const rand = Math.random();
+        const color = rand > 0.85 ? '#C6FF3D' : rand > 0.55 ? '#00BFFF' : '#1E4C8F';
         nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
           vx: (Math.random() - 0.5) * 0.45,
           vy: (Math.random() - 0.5) * 0.45,
-          radius: isLime ? Math.random() * 2.5 + 2 : Math.random() * 2 + 1.2,
-          color: isLime ? '#C6FF3D' : '#155655',
+          radius: rand > 0.55 ? Math.random() * 2.2 + 1.8 : Math.random() * 1.8 + 1.2,
+          color,
           connections: [],
           pulse: Math.random() * Math.PI * 2,
         });
@@ -131,16 +133,20 @@ export const NeuralCanvas: React.FC = () => {
           if (dist < maxDistance) {
             const alpha = (1 - dist / maxDistance) * 0.35;
             const isConnectedToLime = nodeA.color === '#C6FF3D' || nodeB.color === '#C6FF3D';
+            const isConnectedToElectric = nodeA.color === '#00BFFF' || nodeB.color === '#00BFFF';
 
             ctx.beginPath();
             ctx.moveTo(nodeA.x, nodeA.y);
             ctx.lineTo(nodeB.x, nodeB.y);
 
             if (isConnectedToLime) {
-              ctx.strokeStyle = `rgba(198, 255, 61, ${alpha * 0.9})`;
-              ctx.lineWidth = 1.2;
+              ctx.strokeStyle = `rgba(198, 255, 61, ${alpha * 0.85})`;
+              ctx.lineWidth = 1.1;
+            } else if (isConnectedToElectric) {
+              ctx.strokeStyle = `rgba(0, 191, 255, ${alpha * 0.8})`;
+              ctx.lineWidth = 1;
             } else {
-              ctx.strokeStyle = `rgba(16, 98, 96, ${alpha})`;
+              ctx.strokeStyle = `rgba(30, 76, 143, ${alpha})`;
               ctx.lineWidth = 0.8;
             }
             ctx.stroke();
@@ -155,9 +161,9 @@ export const NeuralCanvas: React.FC = () => {
         ctx.arc(nodeA.x, nodeA.y, nodeA.radius * pulseEffect, 0, Math.PI * 2);
         ctx.fillStyle = nodeA.color;
 
-        if (nodeA.color === '#C6FF3D') {
+        if (nodeA.color === '#C6FF3D' || nodeA.color === '#00BFFF') {
           ctx.shadowBlur = 12;
-          ctx.shadowColor = '#C6FF3D';
+          ctx.shadowColor = nodeA.color;
         } else {
           ctx.shadowBlur = 0;
         }
@@ -165,7 +171,9 @@ export const NeuralCanvas: React.FC = () => {
         ctx.shadowBlur = 0; // reset
       }
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
 
     render();

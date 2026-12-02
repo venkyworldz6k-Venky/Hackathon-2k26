@@ -7,58 +7,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Core NGO Collaboration & Social Impact Palette
-        forest: {
-          DEFAULT: '#176B52',
-          light: '#1e8a69',
-          dark: '#125440',
+        navy: {
+          950: '#040E21',
+          900: '#06152F', // Deep Navy
+          800: '#091E42', // Card Navy
+          700: '#0D2754', // Elevated Surface
+          600: '#14366E',
         },
-        deepGreen: {
-          DEFAULT: '#174C3D',
-          dark: '#0f3329',
+        powder: {
+          DEFAULT: '#B9DDF5', // Powder Blue
+          muted: '#8BB8D9',
         },
-        warmYellow: {
-          DEFAULT: '#F2B544',
-          light: '#f5c66b',
-          dark: '#d69929',
+        electric: {
+          DEFAULT: '#00BFFF', // Electric Blue
+          glow: 'rgba(0, 191, 255, 0.35)',
         },
-        softCoral: {
-          DEFAULT: '#E98268',
-          light: '#ef9d88',
-          dark: '#d2664d',
-        },
-        cream: {
-          DEFAULT: '#FFF8EC',
-          100: '#FAF4E8',
-          200: '#EDE4D3',
-        },
-        darkText: {
-          DEFAULT: '#263B35',
-          muted: '#3b554e',
-        },
-        // Existing Midnight Teal & High-Contrast Tech Palette
-        teal: {
-          950: '#031918',
-          900: '#073B3A', // Deep Midnight Teal
-          800: '#0b4d4c',
-          700: '#106260',
-          card: '#0a3534',
-          surface: '#0e4140',
-          border: '#155655',
-        },
-        pearl: {
-          50: '#FAF8F4',
-          100: '#F3F0E8', // Soft Pearl
-          200: '#E4DFD3',
-          300: '#CCC5B4',
-          400: '#A79E8B',
-          500: '#7F7666',
+        racing: {
+          DEFAULT: '#FF4D00', // Racing Orange
+          light: '#FF7033',
         },
         lime: {
-          neon: '#C6FF3D', // Vibrant Neon Lime
+          neon: '#C6FF3D', // Neon Lime
           hover: '#b5f524',
           glow: 'rgba(198, 255, 61, 0.35)',
-          muted: '#8cb824',
         },
         prize: {
           gold: '#FFD700',
@@ -74,12 +45,11 @@ export default {
       boxShadow: {
         'neon': '0 0 25px -5px rgba(198, 255, 61, 0.4)',
         'neon-lg': '0 0 40px -10px rgba(198, 255, 61, 0.6)',
-        'teal-glow': '0 0 50px -10px rgba(11, 77, 76, 0.6)',
+        'electric-glow': '0 0 35px -8px rgba(0, 191, 255, 0.45)',
+        'orange-glow': '0 0 30px -5px rgba(255, 77, 0, 0.4)',
         'gold-glow': '0 0 30px -5px rgba(255, 215, 0, 0.35)',
         'silver-glow': '0 0 30px -5px rgba(209, 213, 219, 0.35)',
         'bronze-glow': '0 0 30px -5px rgba(205, 127, 50, 0.35)',
-        'warm-glow': '0 0 30px -5px rgba(242, 181, 68, 0.35)',
-        'coral-glow': '0 0 30px -5px rgba(233, 130, 104, 0.35)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
