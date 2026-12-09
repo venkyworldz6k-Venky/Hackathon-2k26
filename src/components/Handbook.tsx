@@ -123,7 +123,6 @@ export const Handbook: React.FC<HandbookProps> = ({ onOpenTerms }) => {
                 href={config.handbookPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                download
                 className="px-6 py-3.5 rounded-xl bg-[#C6FF3D] text-[#06152F] font-extrabold text-sm hover:bg-[#b5f524] transition-all shadow-neon flex items-center gap-2"
               >
                 <FileDown className="w-4 h-4" />

@@ -21,9 +21,12 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   const socialItems = [
+    { label: 'Unstop Registration', url: links.unstopEventUrl },
+    { label: 'Actual Registration (KonfHub)', url: links.actualRegistrationUrl },
+    { label: 'Official Registration Form', url: links.googleFormUrl },
+    { label: 'WhatsApp Channel', url: links.whatsappChannelUrl },
     { label: 'LinkedIn', url: links.linkedinUrl },
     { label: 'Instagram', url: links.instagramUrl },
-    { label: 'WhatsApp', url: links.whatsappChannelUrl },
   ];
 
   return (

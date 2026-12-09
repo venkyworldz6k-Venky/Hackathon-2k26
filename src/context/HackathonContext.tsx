@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { HackathonConfigData } from '../types';
 import { DEFAULT_HACKATHON_CONFIG } from '../config/hackathon';
 
-const STORAGE_KEY = 'proton_ai_agent_hackathon_2026_config_v1';
+const STORAGE_KEY = 'proton_ai_agent_hackathon_2026_config_v4';
 
 interface HackathonContextValue {
   config: HackathonConfigData;

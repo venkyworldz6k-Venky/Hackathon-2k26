@@ -71,6 +71,8 @@ export interface ContactAndLinks {
   linkedinUrl: string;
   instagramUrl: string;
   unstopEventUrl: string;
+  actualRegistrationUrl: string;
+  googleFormUrl: string;
 }
 
 export interface HackathonConfigData {

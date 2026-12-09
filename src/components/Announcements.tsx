@@ -30,9 +30,12 @@ export const Announcements: React.FC = () => {
               <Megaphone className="w-3.5 h-3.5" />
               <span>OFFICIAL ANNOUNCEMENTS</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-display tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-white font-display tracking-tight mb-3">
               Updates &amp; Notices
             </h2>
+            <p className="text-xs sm:text-sm text-[#B9DDF5]/85 max-w-2xl">
+              All important announcements, registration updates, technical instructions, submission details and results will be shared through official communication channels. Stay connected with Proton Solutions to receive the latest updates.
+            </p>
           </div>
 
           <button

@@ -66,11 +66,11 @@ export const About: React.FC = () => {
             </h2>
 
             <p className="text-sm sm:text-base text-[#B9DDF5] leading-relaxed">
-              Instead of starting from a blank repository, every confirmed participant receives an official <strong className="text-white">starter AI Agent source code file</strong> through email after completing Stage 2 Actual Registration.
+              Welcome to the <strong className="text-white">AI Agent Development &amp; Enhancement Hackathon 2026</strong>, organised by <strong className="text-white">Proton Solutions</strong>! This hackathon provides an opportunity for students, developers, programmers and AI enthusiasts to explore Agentic AI through practical development and innovation.
             </p>
 
             <p className="text-sm sm:text-base text-[#B9DDF5]/85 leading-relaxed">
-              Your mission is to dissect its architecture, uncover limitations, improve existing capabilities, introduce intelligent automation, and transform the baseline agent into a <strong className="text-[#C6FF3D]">smarter, faster, and more capable AI solution</strong>.
+              Participants will receive a <strong className="text-white">starter AI Agent source code file through email</strong>. Their task is to understand how the existing agent works, identify areas for improvement and enhance it by adding new features and capabilities. The main goal is to transform the provided AI Agent into a <strong className="text-[#C6FF3D]">smarter, more efficient and more powerful solution</strong>, showcasing coding skills, creativity, technical knowledge and problem-solving abilities.
             </p>
 
             <div className="p-4 rounded-xl bg-[#091E42] border border-[#00BFFF]/25 text-xs font-mono text-[#B9DDF5] space-y-1.5">

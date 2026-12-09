@@ -160,7 +160,7 @@ export const Hero: React.FC<HeroProps> = ({ onRegisterClick, onExploreClick }) =
             </div>
             <div>
               <span className="text-[11px] font-mono uppercase text-[#00BFFF] block">Format</span>
-              <span className="text-sm font-bold text-white">Three-Day Challenge</span>
+              <span className="text-sm font-bold text-white">Online • 3-Day Challenge</span>
             </div>
           </div>
 

@@ -10,7 +10,6 @@ import {
   Code2,
   Cpu,
   Brain,
-  FlaskConical,
   Lightbulb,
   Users,
 } from 'lucide-react';
@@ -54,12 +53,10 @@ export const Highlights: React.FC = () => {
 
   const eligibilityCategories = [
     { label: 'College and university students', icon: GraduationCap },
-    { label: 'Software developers', icon: Code2 },
-    { label: 'Programmers', icon: Terminal },
-    { label: 'AI enthusiasts', icon: Bot },
+    { label: 'Software developers and programmers', icon: Code2 },
+    { label: 'Artificial Intelligence enthusiasts', icon: Bot },
     { label: 'Machine Learning enthusiasts', icon: Brain },
-    { label: 'Researchers', icon: FlaskConical },
-    { label: 'Technology innovators', icon: Lightbulb },
+    { label: 'Researchers and technology innovators', icon: Lightbulb },
   ];
 
   return (
@@ -109,7 +106,7 @@ export const Highlights: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {eligibilityCategories.map((cat, idx) => {
               const Icon = cat.icon;
               return (

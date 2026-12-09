@@ -136,8 +136,10 @@ export const AdminSettingsModal: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 { key: 'unstopEventUrl', label: 'Unstop Event Registration URL', placeholder: 'https://unstop.com/...' },
+                { key: 'actualRegistrationUrl', label: 'Actual Registration URL (KonfHub)', placeholder: 'https://konfhub.com/...' },
+                { key: 'googleFormUrl', label: 'Official Registration Form URL', placeholder: 'https://forms.gle/...' },
                 { key: 'email', label: 'Official Email Address', placeholder: 'contact@example.com' },
-                { key: 'websiteUrl', label: 'Official Website URL', placeholder: 'https://protonsolutions.tech' },
+                { key: 'websiteUrl', label: 'Official Website URL', placeholder: 'https://protonsolutions.vercel.app/' },
                 { key: 'whatsappChannelUrl', label: 'WhatsApp Channel Link', placeholder: 'https://whatsapp.com/channel/...' },
                 { key: 'linkedinUrl', label: 'LinkedIn Page URL', placeholder: 'https://linkedin.com/company/...' },
                 { key: 'instagramUrl', label: 'Instagram Page URL', placeholder: 'https://instagram.com/...' },
@@ -146,7 +148,7 @@ export const AdminSettingsModal: React.FC = () => {
                   <label className="block text-xs font-mono text-[#B9DDF5] mb-1.5">{field.label}</label>
                   <input
                     type="text"
-                    value={config.links[field.key as keyof typeof config.links]}
+                    value={config.links[field.key as keyof typeof config.links] || ''}
                     onChange={(e) => {
                       const val = e.target.value;
                       updateConfig((prev) => ({
@@ -290,6 +292,53 @@ export const AdminSettingsModal: React.FC = () => {
                   </div>
                 </div>
               ))}
+
+              <div className="pt-4 border-t border-[#B9DDF5]/15 space-y-3">
+                <h4 className="text-xs font-mono uppercase text-[#00BFFF] font-bold">
+                  Three-Day Schedule Timings (Shown Only When Confirmed)
+                </h4>
+                {config.scheduleDays.map((day, idx) => (
+                  <div key={day.dayNumber} className="p-3.5 rounded-xl bg-[#06152F] border border-[#B9DDF5]/15 space-y-2">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs font-mono text-white font-bold">
+                        {day.dayNumber} &ndash; {day.date}
+                      </span>
+                      <label className="inline-flex items-center gap-2 text-xs text-[#B9DDF5] cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={day.timingsConfirmed}
+                          onChange={(e) => {
+                            const checked = e.target.checked;
+                            updateConfig((prev) => {
+                              const next = [...prev.scheduleDays];
+                              next[idx] = { ...next[idx], timingsConfirmed: checked };
+                              return { ...prev, scheduleDays: next };
+                            });
+                            triggerSaved();
+                          }}
+                          className="accent-[#C6FF3D]"
+                        />
+                        <span>Timings Confirmed</span>
+                      </label>
+                    </div>
+                    <input
+                      type="text"
+                      value={day.confirmedTiming || ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        updateConfig((prev) => {
+                          const next = [...prev.scheduleDays];
+                          next[idx] = { ...next[idx], confirmedTiming: val };
+                          return { ...prev, scheduleDays: next };
+                        });
+                        triggerSaved();
+                      }}
+                      placeholder="e.g. 10:00 AM – 6:00 PM IST"
+                      className="w-full px-3 py-1.5 rounded-lg bg-[#091E42] border border-[#B9DDF5]/15 text-white text-xs font-mono"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 

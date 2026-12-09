@@ -62,14 +62,14 @@ export const Contact: React.FC = () => {
                   <Globe className="w-6 h-6" />
                 </div>
                 <div>
-                  <span className="text-xs font-mono text-[#B9DDF5]/70 uppercase">Website</span>
+                  <span className="text-xs font-mono text-[#B9DDF5]/70 uppercase">Official Website</span>
                   <a
                     href={config.links.websiteUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-sm font-bold text-white hover:text-[#00BFFF] transition-colors mt-0.5 break-all"
+                    className="block text-sm font-bold text-white hover:text-[#00BFFF] transition-colors mt-0.5"
                   >
-                    {config.links.websiteUrl}
+                    Visit Our Official Website
                   </a>
                 </div>
               </div>

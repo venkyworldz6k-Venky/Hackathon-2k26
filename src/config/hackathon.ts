@@ -15,15 +15,15 @@ export const DEFAULT_HACKATHON_CONFIG: HackathonConfigData = {
   eventTagline: 'Build. Enhance. Innovate. Automate.',
   heroDescription:
     'Explore the future of Agentic AI. Analyse an existing AI Agent, enhance its capabilities and transform it into a smarter, more powerful solution.',
-  formatLabel: 'Online Three-Day Challenge',
-  participationLabel: 'Individual & Team Participation',
+  formatLabel: 'Online Hackathon',
+  participationLabel: 'Individual & Team',
   totalPrizePool: '₹24,000',
   totalPrizeNumber: 24000,
   initialRegDeadline: '14 December 2026',
   proposedFinaleDate: '5 January 2027 (Proposed)',
 
-  // Editable via Admin Settings (leave empty until official PDF is hosted)
-  handbookPdfUrl: '',
+  // Official Rules & Participant Handbook PDF URL (Editable via Admin Settings)
+  handbookPdfUrl: 'https://drive.google.com/file/d/1fCpoN8h8AvWO7YwllIdf8LyTDixr2DAh/view?usp=drive_link',
   handbookLastUpdated: 'December 2026',
 
   // Five-Stage Official Event Timeline
@@ -33,9 +33,9 @@ export const DEFAULT_HACKATHON_CONFIG: HackathonConfigData = {
       stageNumber: '01',
       title: 'Initial Registration',
       dateRange: '27 November – 14 December 2026',
-      subtitle: 'Stage 1 • Unstop Interest Registration',
+      subtitle: 'Stage 1 • Unstop Registration',
       description:
-        'Participants register through Unstop to express their interest in the AI Agent Development & Enhancement Hackathon 2026.',
+        'Participants must complete their initial registration through Unstop.',
       status: 'active',
       badge: 'STAGE 1 • OPEN',
     },
@@ -46,10 +46,10 @@ export const DEFAULT_HACKATHON_CONFIG: HackathonConfigData = {
       dateRange: '15 December – 20 December 2026',
       subtitle: 'Stage 2 • Mandatory Confirmation',
       description:
-        'Initially registered candidates receive an official email with the actual registration link and further instructions. Actual registration is mandatory to confirm participation.',
+        'Participants who complete initial registration will receive an official email containing the actual registration link and further instructions. Actual registration is mandatory to confirm participation in the hackathon.',
       status: 'upcoming',
       badge: 'STAGE 2 • MANDATORY',
-      highlightNote: 'Actual registration is mandatory to confirm participation and receive the starter source code.',
+      highlightNote: 'Actual registration is mandatory to confirm participation in the hackathon.',
     },
     {
       id: 'stage-3',
@@ -58,7 +58,7 @@ export const DEFAULT_HACKATHON_CONFIG: HackathonConfigData = {
       dateRange: '21 December – 23 December 2026',
       subtitle: 'Stage 3 • Online Development Sprint',
       description:
-        'Confirmed participants receive the starter AI Agent source code and complete the three-day development challenge.',
+        'Confirmed participants receive the starter AI Agent source code and guidelines via email to analyse, add new features, improve performance, test, and submit final code and documentation.',
       status: 'upcoming',
       badge: 'STAGE 3 • 3-DAY SPRINT',
     },
@@ -69,7 +69,7 @@ export const DEFAULT_HACKATHON_CONFIG: HackathonConfigData = {
       dateRange: '24 December – 29 December 2026',
       subtitle: 'Stage 4 • Technical Review & Scoring',
       description:
-        'Projects are evaluated based on technical implementation, functionality, innovation, code quality and overall performance.',
+        'The evaluation team reviews submissions on technical implementation, creativity, innovation, code quality, functionality and overall performance, shortlisting top performers for the final stage.',
       status: 'upcoming',
       badge: 'STAGE 4 • EVALUATION',
     },
@@ -80,7 +80,7 @@ export const DEFAULT_HACKATHON_CONFIG: HackathonConfigData = {
       dateRange: '5 January 2027 – Proposed',
       subtitle: 'Stage 5 • Grand Finale (Proposed)',
       description:
-        'Shortlisted participants may undergo final evaluation online or offline depending on event arrangements. The grand finale is planned at IIT Gandhinagar, Gujarat, subject to venue approval and confirmation.',
+        'Shortlisted participants may present their projects online or offline. Planned at IIT Gandhinagar, Gujarat (subject to venue approval and confirmation), featuring winner announcements, prizes, and certificates.',
       status: 'proposed',
       badge: 'STAGE 5 • PROPOSED',
       highlightNote: 'Grand finale at IIT Gandhinagar, Gujarat is planned and subject to venue approval and confirmation.',
@@ -406,14 +406,16 @@ export const DEFAULT_HACKATHON_CONFIG: HackathonConfigData = {
     },
   ],
 
-  // Editable Contact & Social Links (Do not invent unprovided URLs)
+  // Editable Contact & Social Links
   links: {
     email: 'potrontech-hr@proton.me',
-    websiteUrl: 'https://protonsolutions.tech',
-    whatsappChannelUrl: 'https://whatsapp.com/channel/0029VbDpw0m1iUxbAtgMO71Z',
+    websiteUrl: 'https://protonsolutions.vercel.app/',
+    whatsappChannelUrl: 'https://whatsapp.com/channel/0029VbEdp06JkK73ZTixNY0Z',
     linkedinUrl: '',
     instagramUrl: '',
-    unstopEventUrl: '',
+    unstopEventUrl: 'https://unstop.com/hackathons/ai-agent-development-enhancement-hackathon-proton-solutions-1829674',
+    actualRegistrationUrl: 'https://konfhub.com/ai-agent-development-enhancement-hackathon-2026',
+    googleFormUrl: 'https://forms.gle/5ozjK7ULe5aPLtD57',
   },
 
   // Rules & Guidelines

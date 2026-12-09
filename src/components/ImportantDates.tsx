@@ -7,7 +7,6 @@ import {
   Trophy,
   Calendar,
   MapPin,
-  AlertCircle,
 } from 'lucide-react';
 import { useHackathonConfig } from '../context/HackathonContext';
 
